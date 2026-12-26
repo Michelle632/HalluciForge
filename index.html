@@ -17,7 +17,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap mast">
   <a class="brand" href="./"><img src="./mark.svg" width="32" height="32" alt="">HalluciForge</a>
-  <nav aria-label="Main"><a href="#checks">Checks</a><a href="#example">Example</a><a href="#ideas">Ideas</a><a href="#research">Research</a><a href="#results">Results</a><a href="#install">Install</a><a href="https://github.com/laaielichter/HalluciForge">GitHub</a></nav>
+  <nav aria-label="Main"><a href="#checks">Checks</a><a href="#example">Example</a><a href="#ideas">Ideas</a><a href="#faster">Faster?</a><a href="#long">Long tasks</a><a href="#research">Research</a><a href="#results">Results</a><a href="#install">Install</a><a href="https://github.com/laaielichter/HalluciForge">GitHub</a></nav>
 </header>
 <main id="main">
 <section class="hero wrap" aria-labelledby="title">
@@ -72,6 +72,25 @@
   </div>
   <p class="after">It can read the names from a finished session: every function, option or package that turned out not to exist. <a href="https://github.com/laaielichter/HalluciForge/blob/main/docs/discovery.md">From a mistake to a tested idea</a>.</p>
 </section>
+<section class="wrap section" id="faster" aria-labelledby="faster-title">
+  <header class="section-head"><h2 id="faster-title">Is it really faster?</h2><p>Give it the reports of repeated runs, before and after. It tells a real change from noise, and names what got worse.</p></header>
+  <div class="terminal"><div><span>halluciforge measure</span></div>
+  <pre><code>BETTER  frame_ms.p50: 16.4 -&gt; 12.4 (-24.4%, 95% between -26.7% and -21.7%)
+WORSE   video_mem_mb: 812 -&gt; 905 (+11.4%, 95% between 10.9% and 11.8%)
+CLAIM overstated: Measured: 24.4%, at most 26.7%.
+Mention that video_mem_mb got worse, or repair it.</code></pre></div>
+  <p class="after">Made-up example with the claim “40% faster”. In simulated runs without a difference, it still saw one in at most 5% of the cases. With only five runs it misses many real changes. <a href="https://github.com/laaielichter/HalluciForge/blob/main/docs/benchmarks.md#before-and-after-measurements">The numbers</a>.</p>
+</section>
+<section class="wrap section" id="long" aria-labelledby="long-title">
+  <header class="section-head"><h2 id="long-title">For tasks that take hours, and ideas that need a plan</h2></header>
+  <div class="tool-rows">
+    <div><h3>The context is gone</h3><div><code>hf_checkpoint</code><p>Shows what still holds, and only the items to look at again because something under them changed.</p></div></div>
+    <div><h3>The task is long</h3><div><code>hf_context_drift</code><p>Finds demands from the start that were forgotten along the way.</p></div></div>
+    <div><h3>You have an idea</h3><div><code>hf_prototype_plan</code><p>Asks for the smallest version, cases that must fail and a rule to stop. It builds nothing.</p></div></div>
+    <div><h3>You want to test it</h3><div><code>hf_experiment_design</code><p>Calculates how many runs you need, and what you miss with fewer.</p></div></div>
+    <div><h3>A name looks wrong</h3><div><code>halluciforge names</code><p>Finds functions that do not exist, also in GDScript, from a list such as Godot’s own API file.</p></div></div>
+  </div>
+</section>
 <section class="wrap section" id="research" aria-labelledby="research-title">
   <header class="section-head"><h2 id="research-title">Research that others can check</h2><p>None of these tools runs an experiment or calls something true.</p></header>
   <div class="tool-rows">
@@ -82,7 +101,7 @@
     <div><h3>Before you conclude</h3><div><code>hf_discovery_report</code><p>Shows missing steps, tests written after the run and results that were left out.</p></div></div>
     <div><h3>A mistake was found</h3><div><code>hf_regression_case</code><p>Makes a small case that you can replay after every change.</p></div></div>
   </div>
-  <p class="after">There are 21 more tools for hypotheses, measurements and evidence. <a href="https://github.com/laaielichter/HalluciForge/blob/main/docs/guide.md">Read the guide</a>.</p>
+  <p class="after">There are 66 tools. An agent only has to see three: it finds the others by asking in plain words. <a href="https://github.com/laaielichter/HalluciForge/blob/main/docs/tools.md">All tools</a>, <a href="https://github.com/laaielichter/HalluciForge/blob/main/docs/guide.md">guide</a>.</p>
 </section>
 <section class="wrap section" id="results" aria-labelledby="results-title">
   <header class="section-head"><h2 id="results-title">How well the report check works</h2><p>Measured on two benchmarks written by other people. The rules were fixed before the single run on each test part.</p></header>
@@ -93,15 +112,14 @@
   <p class="after">It does not find packages or library calls that do not exist, or a “refactor” that changes behaviour. Free prose is harder than these numbers suggest. A clean result means nothing was found; it is not proof. <a href="https://github.com/laaielichter/HalluciForge/blob/main/docs/benchmarks.md">All results and conditions</a>, <a href="https://github.com/laaielichter/HalluciForge/blob/main/docs/competition.md">compared with other projects</a>.</p>
 </section>
 <section class="wrap section install" id="install" aria-labelledby="install-title">
-  <div><h2 id="install-title">Install</h2><p>In Claude Code, the plugin adds the tools, a skill and a check on every final message. For any other agent, clone the repository and start the MCP server. You need Node.js 22 or newer.</p>
+  <div><h2 id="install-title">Install</h2><p>In Claude Code, the plugin adds the tools, a skill and a check on every final message. For any other agent, start the MCP server with one command. You need Node.js 22 or newer.</p>
   <div class="outlinks"><a href="https://github.com/laaielichter/HalluciForge/blob/main/docs/agents.md">Codex, Cursor, VS Code, Gemini CLI and more</a><a href="https://www.npmjs.com/package/halluciforge">npm package</a></div>
   </div>
   <div class="terms">
   <div class="terminal"><div><span>Claude Code</span><button type="button" data-copy="cmd-claude">Copy</button></div>
   <pre><code id="cmd-claude">/plugin install halluciforge --marketplace laaielichter/halluciforge</code></pre></div>
   <div class="terminal"><div><span>Other agents</span><button type="button" data-copy="cmd-mcp">Copy</button></div>
-  <pre><code id="cmd-mcp">git clone https://github.com/laaielichter/HalluciForge
-node HalluciForge/src/cli.mjs mcp --tools essential</code></pre></div>
+  <pre><code id="cmd-mcp">npx -y halluciforge@0.6.0 mcp --tools compact</code></pre></div>
   <p id="copy-result" aria-live="polite"></p></div>
 </section>
 <section class="wrap section trust" aria-labelledby="trust-title"><h2 id="trust-title">What it does not do</h2>
