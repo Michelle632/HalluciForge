@@ -79,7 +79,7 @@
 WORSE   video_mem_mb: 812 -&gt; 905 (+11.4%, 95% between 10.9% and 11.8%)
 CLAIM overstated: Measured: 24.4%, at most 26.7%.
 Mention that video_mem_mb got worse, or repair it.</code></pre></div>
-  <p class="after">Made-up example with the claim “40% faster”. In simulated runs without a difference, it still saw one in at most 5% of the cases. With only five runs it misses many real changes. <a href="https://github.com/laaielichter/HalluciForge/blob/main/docs/benchmarks.md#before-and-after-measurements">The numbers</a>.</p>
+  <p class="after">Made-up example with the claim “40% faster”. In simulated runs without a difference, it still saw one in around 5% of the cases. With only five runs it misses many real changes. <a href="https://github.com/laaielichter/HalluciForge/blob/main/docs/benchmarks.md#before-and-after-measurements">The numbers</a>.</p>
 </section>
 <section class="wrap section" id="long" aria-labelledby="long-title">
   <header class="section-head"><h2 id="long-title">For tasks that take hours, and ideas that need a plan</h2></header>
@@ -101,7 +101,7 @@ Mention that video_mem_mb got worse, or repair it.</code></pre></div>
     <div><h3>Before you conclude</h3><div><code>hf_discovery_report</code><p>Shows missing steps, tests written after the run and results that were left out.</p></div></div>
     <div><h3>A mistake was found</h3><div><code>hf_regression_case</code><p>Makes a small case that you can replay after every change.</p></div></div>
   </div>
-  <p class="after">There are 66 tools. An agent only has to see three: it finds the others by asking in plain words. <a href="https://github.com/laaielichter/HalluciForge/blob/main/docs/tools.md">All tools</a>, <a href="https://github.com/laaielichter/HalluciForge/blob/main/docs/guide.md">guide</a>.</p>
+  <p class="after">There are 68 tools. An agent only has to see three: it finds the others by asking in plain words. <a href="https://github.com/laaielichter/HalluciForge/blob/main/docs/tools.md">All tools</a>, <a href="https://github.com/laaielichter/HalluciForge/blob/main/docs/guide.md">guide</a>.</p>
 </section>
 <section class="wrap section" id="results" aria-labelledby="results-title">
   <header class="section-head"><h2 id="results-title">How well it works</h2><p>Measured on material written by other people. The parts used here were only counted, never read.</p></header>
@@ -113,14 +113,16 @@ Mention that video_mem_mb got worse, or repair it.</code></pre></div>
   <p class="after">It does not find packages or library calls that do not exist, or a “refactor” that changes behaviour. Free prose is harder than these numbers suggest. A clean result means nothing was found; it is not proof. <a href="https://github.com/laaielichter/HalluciForge/blob/main/docs/benchmarks.md">All results and conditions</a>, <a href="https://github.com/laaielichter/HalluciForge/blob/main/docs/competition.md">compared with other projects</a>.</p>
 </section>
 <section class="wrap section install" id="install" aria-labelledby="install-title">
-  <div><h2 id="install-title">Install</h2><p>In Claude Code, the plugin adds the tools, a skill and a check on every final message. For any other agent, start the MCP server with one command. You need Node.js 22 or newer.</p>
+  <div><h2 id="install-title">Install</h2><p>In Claude Code, the plugin adds the tools, a skill and a check on every final message. Codex, Gemini CLI and Qwen Code can use the same check. For any other agent, start the MCP server with one command. You need Node.js 22 or newer.</p>
   <div class="outlinks"><a href="https://github.com/laaielichter/HalluciForge/blob/main/docs/agents.md">Codex, Cursor, VS Code, Gemini CLI and more</a><a href="https://www.npmjs.com/package/halluciforge">npm package</a></div>
   </div>
   <div class="terms">
   <div class="terminal"><div><span>Claude Code</span><button type="button" data-copy="cmd-claude">Copy</button></div>
   <pre><code id="cmd-claude">/plugin install halluciforge --marketplace laaielichter/halluciforge</code></pre></div>
   <div class="terminal"><div><span>Other agents</span><button type="button" data-copy="cmd-mcp">Copy</button></div>
-  <pre><code id="cmd-mcp">npx -y halluciforge@0.7.0 mcp --tools compact</code></pre></div>
+  <pre><code id="cmd-mcp">npx -y halluciforge@0.8.0 mcp --tools compact</code></pre></div>
+  <div class="terminal"><div><span>The check on the final message</span><button type="button" data-copy="cmd-hook">Copy</button></div>
+  <pre><code id="cmd-hook">npx halluciforge@0.8.0 hook setup codex</code></pre></div>
   <p id="copy-result" aria-live="polite"></p></div>
 </section>
 <section class="wrap section trust" aria-labelledby="trust-title"><h2 id="trust-title">What it does not do</h2>
