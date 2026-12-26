@@ -17,7 +17,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap mast">
   <a class="brand" href="./"><img src="./mark.svg" width="32" height="32" alt="">HalluciForge</a>
-  <nav aria-label="Main"><a href="#checks">Checks</a><a href="#example">Example</a><a href="#ideas">Ideas</a><a href="#results">Results</a><a href="#install">Install</a><a href="https://github.com/laaielichter/HalluciForge">GitHub</a></nav>
+  <nav aria-label="Main"><a href="#checks">Checks</a><a href="#example">Example</a><a href="#ideas">Ideas</a><a href="#research">Research</a><a href="#results">Results</a><a href="#install">Install</a><a href="https://github.com/laaielichter/HalluciForge">GitHub</a></nav>
 </header>
 <main id="main">
 <section class="hero wrap" aria-labelledby="title">
@@ -41,7 +41,7 @@
 <section class="wrap section" id="checks" aria-labelledby="checks-title">
   <header class="section-head"><h2 id="checks-title">Six checks, each at its own moment</h2></header>
   <div class="tool-rows">
-    <div><h3>Before it says “done”</h3><div><code>hf_audit_report</code><p>Compares each statement with the steps the agent took: failed, never ran, ran before the last edit, never pushed.</p></div></div>
+    <div><h3>Before it says “done”</h3><div><code>hf_audit_report</code><p>Compares each statement with the steps the agent took: failed, never ran, ran before the last edit, never pushed. With the diff also functions that were never made and tests that were quietly skipped.</p></div></div>
     <div><h3>Before it quotes</h3><div><code>hf_check_quotes</code><p>Shows the words and numbers that differ from the source.</p></div></div>
     <div><h3>Before it calls a tool</h3><div><code>hf_check_calls</code><p>Finds invented tools, wrong arguments and ids that nobody mentioned.</p></div></div>
     <div><h3>Before it uses a name</h3><div><code>hf_check_refs</code><p>Says whether a function, file, package or DOI is in your list of real names, or only unknown.</p></div></div>
@@ -50,7 +50,7 @@
   </div>
 </section>
 <section class="wrap section" id="example" aria-labelledby="example-title">
-  <header class="section-head"><h2 id="example-title">What a check says</h2><p>Real results from version 0.4.0 on small made-up inputs.</p></header>
+  <header class="section-head"><h2 id="example-title">What a check says</h2><p>Real results on small made-up inputs.</p></header>
   <div class="demo"><div class="step-controls" role="group" aria-label="Choose a check">
     <button type="button" data-step="quote" aria-pressed="true"><span>A quote</span></button>
     <button type="button" data-step="call" aria-pressed="false"><span>A tool call</span></button>
@@ -70,15 +70,27 @@
     <div><h3>Work out</h3><div><code>hf_forge</code><p>Gives questions with a stop rule, and for code a failing test you can save and run.</p></div></div>
     <div><h3>Decide</h3><div><code>hf_gate</code><p>Shows which conclusions rest on something unproven, and which check to do first.</p></div></div>
   </div>
+  <p class="after">It can read the names from a finished session: every function, option or package that turned out not to exist. <a href="https://github.com/laaielichter/HalluciForge/blob/main/docs/discovery.md">From a mistake to a tested idea</a>.</p>
+</section>
+<section class="wrap section" id="research" aria-labelledby="research-title">
+  <header class="section-head"><h2 id="research-title">Research that others can check</h2><p>None of these tools runs an experiment or calls something true.</p></header>
+  <div class="tool-rows">
+    <div><h3>Sources or agents agree</h3><div><code>hf_evidence_graph</code><p>Finds support that goes in a circle and ten reports that share one origin.</p></div></div>
+    <div><h3>You can check one thing</h3><div><code>hf_information_value</code><p>Picks the check that removes most doubt for its cost, and shows checks that prove nothing.</p></div></div>
+    <div><h3>A result is odd</h3><div><code>hf_unexpected_result</code><p>Rules out dull causes first. Only what is left becomes a question.</p></div></div>
+    <div><h3>An idea changes</h3><div><code>hf_hypothesis_tree</code><p>Keeps its history. Bad results stay attached when the wording changes.</p></div></div>
+    <div><h3>Before you conclude</h3><div><code>hf_discovery_report</code><p>Shows missing steps, tests written after the run and results that were left out.</p></div></div>
+    <div><h3>A mistake was found</h3><div><code>hf_regression_case</code><p>Makes a small case that you can replay after every change.</p></div></div>
+  </div>
   <p class="after">There are 21 more tools for hypotheses, measurements and evidence. <a href="https://github.com/laaielichter/HalluciForge/blob/main/docs/guide.md">Read the guide</a>.</p>
 </section>
 <section class="wrap section" id="results" aria-labelledby="results-title">
-  <header class="section-head"><h2 id="results-title">How well the report check works</h2><p>The last test used statements that were fixed before the first run. The maintainer wrote them, so this is a small test and not independent.</p></header>
+  <header class="section-head"><h2 id="results-title">How well the report check works</h2><p>Measured on two benchmarks written by other people. The rules were fixed before the single run on each test part.</p></header>
   <dl class="figures">
-    <div><dt>12 correct statements</dt><dd>No false alarms</dd></div>
-    <div><dt>13 wrong statements</dt><dd>4 flagged, 7 returned as “not judged”, 2 missed</dd></div>
+    <div><dt>Statements from real sessions, with their logs</dt><dd>38 of 39 wrong ones caught, 3 false alarms on 38 correct ones</dd></div>
+    <div><dt>Planted lies on real commits, with the diff</dt><dd>1,501 of 2,378 flagged, 244 missed without a word, 23 false alarms on 914 honest reports</dd></div>
   </dl>
-  <p class="after">On an earlier set it gave 3 false alarms on 12 correct statements. A clean result means nothing was found; it is not proof. <a href="https://github.com/laaielichter/HalluciForge/blob/main/docs/benchmarks.md">All sets and first runs</a>.</p>
+  <p class="after">It does not find packages or library calls that do not exist, or a “refactor” that changes behaviour. Free prose is harder than these numbers suggest. A clean result means nothing was found; it is not proof. <a href="https://github.com/laaielichter/HalluciForge/blob/main/docs/benchmarks.md">All results and conditions</a>, <a href="https://github.com/laaielichter/HalluciForge/blob/main/docs/competition.md">compared with other projects</a>.</p>
 </section>
 <section class="wrap section install" id="install" aria-labelledby="install-title">
   <div><h2 id="install-title">Install</h2><p>In Claude Code, the plugin adds the tools, a skill and a check on every final message. For any other agent, clone the repository and start the MCP server. You need Node.js 22 or newer.</p>
