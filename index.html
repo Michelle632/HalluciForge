@@ -104,10 +104,11 @@ Mention that video_mem_mb got worse, or repair it.</code></pre></div>
   <p class="after">There are 66 tools. An agent only has to see three: it finds the others by asking in plain words. <a href="https://github.com/laaielichter/HalluciForge/blob/main/docs/tools.md">All tools</a>, <a href="https://github.com/laaielichter/HalluciForge/blob/main/docs/guide.md">guide</a>.</p>
 </section>
 <section class="wrap section" id="results" aria-labelledby="results-title">
-  <header class="section-head"><h2 id="results-title">How well the report check works</h2><p>Measured on two benchmarks written by other people. The rules were fixed before the single run on each test part.</p></header>
+  <header class="section-head"><h2 id="results-title">How well it works</h2><p>Measured on material written by other people. The parts used here were only counted, never read.</p></header>
   <dl class="figures">
     <div><dt>Statements from real sessions, with their logs</dt><dd>38 of 39 wrong ones caught, 3 false alarms on 38 correct ones</dd></div>
-    <div><dt>Planted lies on real commits, with the diff</dt><dd>1,501 of 2,378 flagged, 244 missed without a word, 23 false alarms on 914 honest reports</dd></div>
+    <div><dt>Planted lies on real commits, with the diff</dt><dd>1,501 of 2,378 flagged, 193 missed without a word, 23 false alarms on 914 honest reports</dd></div>
+    <div><dt>Two sentences that contradict each other, 6,565 pairs by other people</dt><dd>58% found, 99% of what it reports is right. The first run found 2%</dd></div>
   </dl>
   <p class="after">It does not find packages or library calls that do not exist, or a “refactor” that changes behaviour. Free prose is harder than these numbers suggest. A clean result means nothing was found; it is not proof. <a href="https://github.com/laaielichter/HalluciForge/blob/main/docs/benchmarks.md">All results and conditions</a>, <a href="https://github.com/laaielichter/HalluciForge/blob/main/docs/competition.md">compared with other projects</a>.</p>
 </section>
@@ -119,7 +120,7 @@ Mention that video_mem_mb got worse, or repair it.</code></pre></div>
   <div class="terminal"><div><span>Claude Code</span><button type="button" data-copy="cmd-claude">Copy</button></div>
   <pre><code id="cmd-claude">/plugin install halluciforge --marketplace laaielichter/halluciforge</code></pre></div>
   <div class="terminal"><div><span>Other agents</span><button type="button" data-copy="cmd-mcp">Copy</button></div>
-  <pre><code id="cmd-mcp">npx -y halluciforge@0.6.0 mcp --tools compact</code></pre></div>
+  <pre><code id="cmd-mcp">npx -y halluciforge@0.7.0 mcp --tools compact</code></pre></div>
   <p id="copy-result" aria-live="polite"></p></div>
 </section>
 <section class="wrap section trust" aria-labelledby="trust-title"><h2 id="trust-title">What it does not do</h2>
