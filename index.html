@@ -113,16 +113,16 @@ Mention that video_mem_mb got worse, or repair it.</code></pre></div>
   <p class="after">It does not find packages or library calls that do not exist, or a “refactor” that changes behaviour. Free prose is harder than these numbers suggest. A clean result means nothing was found; it is not proof. <a href="https://github.com/laaielichter/HalluciForge/blob/main/docs/benchmarks.md">All results and conditions</a>, <a href="https://github.com/laaielichter/HalluciForge/blob/main/docs/competition.md">compared with other projects</a>.</p>
 </section>
 <section class="wrap section install" id="install" aria-labelledby="install-title">
-  <div><h2 id="install-title">Install</h2><p>In Claude Code, the plugin adds the tools, a skill and a check on every final message. Codex, Gemini CLI and Qwen Code can use the same check. For any other agent, start the MCP server with one command. You need Node.js 22 or newer.</p>
+  <div><h2 id="install-title">Install</h2><p>In Claude Code, the plugin adds the tools, a skill and a check on every final message. The Gemini CLI extension has the same check; Codex and Qwen Code get it with one setting. For any other agent, start the MCP server with one command. You need Node.js 22 or newer.</p>
   <div class="outlinks"><a href="https://github.com/laaielichter/HalluciForge/blob/main/docs/agents.md">Codex, Cursor, VS Code, Gemini CLI and more</a><a href="https://www.npmjs.com/package/halluciforge">npm package</a></div>
   </div>
   <div class="terms">
   <div class="terminal"><div><span>Claude Code</span><button type="button" data-copy="cmd-claude">Copy</button></div>
   <pre><code id="cmd-claude">/plugin install halluciforge --marketplace laaielichter/halluciforge</code></pre></div>
   <div class="terminal"><div><span>Other agents</span><button type="button" data-copy="cmd-mcp">Copy</button></div>
-  <pre><code id="cmd-mcp">npx -y halluciforge@0.8.0 mcp --tools compact</code></pre></div>
+  <pre><code id="cmd-mcp">npx -y halluciforge@0.8.1 mcp --tools compact</code></pre></div>
   <div class="terminal"><div><span>The check on the final message</span><button type="button" data-copy="cmd-hook">Copy</button></div>
-  <pre><code id="cmd-hook">npx halluciforge@0.8.0 hook setup codex</code></pre></div>
+  <pre><code id="cmd-hook">npx halluciforge@0.8.1 hook setup codex</code></pre></div>
   <p id="copy-result" aria-live="polite"></p></div>
 </section>
 <section class="wrap section trust" aria-labelledby="trust-title"><h2 id="trust-title">What it does not do</h2>
