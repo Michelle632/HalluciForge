@@ -1,0 +1,20 @@
+# HalluciForge
+
+> Checks what an AI agent claims against the code, the log and the sources. Runs on this computer, needs no model, key or account. MIT.
+
+Before you tell somebody that work is done, run this in the git folder:
+
+    npx -y halluciforge check --report - --json
+
+Write your draft message to standard input. Repair every problem with level "error". For a "warning", repair it or name it in your message. "notJudged" lists sentences that nobody checked. Exit code: 0 nothing wrong, 1 something wrong, 2 could not run.
+
+Options: --online looks up added packages in the public registry (only the name is sent). --base main compares with a branch. --session <log> also compares with the commands that really ran.
+
+Over MCP: npx -y halluciforge mcp --tools compact
+
+## Docs
+
+- [Setup per agent](https://github.com/laaielichter/HalluciForge/blob/main/docs/agents.md): Claude Code, Codex, Gemini CLI, Qwen Code, Cursor, VS Code, GitHub Actions, no MCP
+- [All tools](https://github.com/laaielichter/HalluciForge/blob/main/docs/tools.md)
+- [Guide](https://github.com/laaielichter/HalluciForge/blob/main/docs/guide.md)
+- [Benchmarks and limits](https://github.com/laaielichter/HalluciForge/blob/main/docs/benchmarks.md)
